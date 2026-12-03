@@ -298,7 +298,8 @@ function formUrl(level,row){
  const cut=(v,n)=>{ v=String(v==null?"":v); return v.length>n?v.slice(0,n)+"…":v; };
  let r=row.map(v=>cut(v,900)), json=JSON.stringify({level,row:r});
  if(json.length>3800){ r[r.length-1]=cut(r[r.length-1],Math.max(0,900-(json.length-3800))); json=JSON.stringify({level,row:r}); }
- return `https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=${FORM_ID}&${FORM_FIELD}=${encodeURIComponent(json)}&embed=true`; }
+ const text=`Cyber Quiz Level ${level} submission (please do not edit): ${json}`;
+ return `https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=${FORM_ID}&${FORM_FIELD}=${encodeURIComponent(text)}&embed=true`; }
 function record(boxId,level,row){
  const box=$(boxId);
  if(!SUBMIT_URL){ box.innerHTML=`<p class="hint">Preview mode: answers are not recorded.</p>`; return; }
