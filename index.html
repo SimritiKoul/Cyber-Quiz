@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Quiz – USU Eastern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, playful-serious — a codebreaker's challenge from a university program.
+   IDEA: a field cipher kit: a brass-free decoder wheel and numbered message slips you fill in.
+   PICTURE: a rotating two-ring cipher wheel (A↔D shift) drawn in SVG, large in the hero.
+   COLOUR & TYPE: USU navy #0f2439 dominant, ice white, signal teal #18b6a6 accent; Chakra Petch + Source Sans 3.
+   LAYOUT: hero band with wheel + level cards; one calm column for forms and questions. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f6f9,#0a1626);--paper:light-dark(#ffffff,#112238);--ink:light-dark(#0f2439,#e8eef6);
+ --mute:light-dark(#566579,#a3b1c4);--line:light-dark(#d6dde7,#24384f);--navy:#0f2439;--teal:#18b6a6;--tealD:light-dark(#0b7d72,#4fd6c8);
+ --bad:light-dark(#b42318,#ff8a7a);--good:light-dark(#067647,#5fd39a);--field:light-dark(#f8fafc,#0c1b2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:20px}
+a{color:var(--tealD)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px;margin:0 auto}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);flex-wrap:wrap}
+header.top b{font-family:"Chakra Petch";font-size:19px;letter-spacing:.02em}header.top span{color:#a9c1dc;font-size:15px}
+header.top .sp{flex:1}
+.hero{background:var(--navy);color:#fff;padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#c9d7e8;max-width:56ch}
+.wheel{width:100%;max-width:440px;aspect-ratio:1;justify-self:center}
+.wheel .spin{transform-origin:200px 200px;animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.wheel .spin{animation:none}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.lv{background:#16304d;border:1px solid #2b4a6d;border-radius:14px;padding:18px}
+.lv h3{color:#fff;margin-bottom:.2em}.lv p{margin:.2em 0 .9em;font-size:15px}
+.lv.locked{opacity:.75}.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:#244668;color:#cfe3f7;margin-bottom:8px}
+.tag.ok{background:var(--teal);color:#062a26}
+.btn{appearance:none;border:0;border-radius:10px;min-height:46px;padding:10px 20px;font:700 16px "Source Sans 3",sans-serif;cursor:pointer;background:var(--teal);color:#062a26}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn[disabled]{background:#3a5170;color:#a9bbd0;cursor:not-allowed}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea,select{width:100%;font:16px/1.5 "Source Sans 3",sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-height:46px}
+textarea{min-height:70px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.q{border-top:1px solid var(--line);padding:22px 0 6px}.q:first-of-type{border-top:0;padding-top:4px}
+.q h3 .n{color:var(--tealD)}
+.q p{margin:.3em 0 .7em}
+.cipher{font:600 16px/1.7 ui-monospace,Consolas,monospace;background:var(--field);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.line{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:12px}
+.hint{font-size:15px;color:var(--mute)}
+.pig{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;border:1px solid var(--line)}
+.res{display:inline-block;font-weight:700;font-size:14px;padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.res.ok{background:light-dark(#dcfae6,#0d3a26);color:var(--good)}.res.no{background:light-dark(#fee4e2,#47180f);color:var(--bad)}
+.note{border-left:4px solid var(--teal);background:var(--field);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.note.warn{border-color:var(--bad)}
+.err{color:var(--bad);font-size:15px;min-height:1.4em;margin-top:8px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:6px 16px 14px;margin-top:10px}
+.opt summary{cursor:pointer;font-weight:700;padding:10px 0}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.ct{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ct b{font-family:"Chakra Petch";font-size:18px;display:block}.ct .role{color:var(--mute);font-size:15px;margin-bottom:8px}
+.ct div{overflow-wrap:anywhere}
+.big{font-size:clamp(40px,7vw,64px)}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px 36px}
+.rec{width:100%;height:560px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:6px 0}
+.hide{display:none!important}
+.preview{background:#fff4d6;color:#5a3d00;font-size:14px;text-align:center;padding:6px 12px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.wheel{max-width:300px;order:-1}.contacts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards,.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="previewBar" class="preview hide">Preview mode: answers are checked, but submissions are not being saved yet.</div>
+<header class="top"><b>Cyber Quiz</b><span>IT &amp; Cybersecurity · Utah State University Eastern</span><span class="sp"></span><a id="resetLink" href="#" class="hide" style="color:#a9c1dc;font-size:14px">Not you? Start over</a></header>
+
+<!-- HOME -->
+<section id="v-home">
+ <div class="band hero"><div class="wrap">
+  <div>
+   <h1>Can you crack the code?</h1>
+   <p>Two levels of ciphers, codes and cyber history from the IT &amp; Cybersecurity program at USU Eastern. Solve Level 1 to unlock Level 2, then find out where your skills can take you.</p>
+   <div class="cards">
+    <div class="lv"><span class="tag" id="t1">Open</span><h3>Cyber Quiz Level 1</h3><p>Atbash, Morse, a scramble and a substitution letter.</p><button class="btn" id="go1">Start Level 1</button></div>
+    <div class="lv locked" id="lv2"><span class="tag" id="t2">Locked</span><h3>Cyber Quiz Level 2</h3><p>Pigpen, Bacon, music-video sleuthing and more.</p><button class="btn" id="go2" disabled>Solve Level 1 first</button></div>
+   </div>
+  </div>
+  <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Cipher wheel">
+   <circle cx="200" cy="200" r="196" fill="#16304d" stroke="#2b4a6d" stroke-width="2"/>
+   <g id="outer" fill="#e8eef6" font-family="Chakra Petch" font-size="20" font-weight="700" text-anchor="middle"></g>
+   <circle cx="200" cy="200" r="148" fill="#0f2439" stroke="#18b6a6" stroke-width="3"/>
+   <g class="spin"><g id="inner" fill="#18b6a6" font-family="Chakra Petch" font-size="17" font-weight="700" text-anchor="middle"></g></g>
+   <circle cx="200" cy="200" r="98" fill="#16304d" stroke="#2b4a6d"/>
+   <path d="M200 140a34 34 0 0 1 34 34v18h8v62h-84v-62h8v-18a34 34 0 0 1 34-34zm0 16a18 18 0 0 0-18 18v18h36v-18a18 18 0 0 0-18-18z" fill="#18b6a6"/>
+   <circle cx="200" cy="222" r="8" fill="#0f2439"/><rect x="196" y="224" width="8" height="16" rx="3" fill="#0f2439"/>
+  </svg>
+ </div></div>
+</section>
+
+<!-- DETAILS -->
+<section id="v-details" class="band hide"><div class="narrow panel">
+ <h2>Before you begin</h2>
+ <p class="hint">Your details are saved with your answers so your instructor can see your results.</p>
+ <form id="fDetails" novalidate>
+  <label for="dName">Full name</label><input id="dName" autocomplete="name" required>
+  <label for="dEmail">Email address</label><input id="dEmail" type="email" autocomplete="email" required>
+  <div class="grid2">
+   <div><label for="dSchool">School name</label><input id="dSchool" required></div>
+   <div><label for="dGrade">Grade</label><select id="dGrade" required><option value="">Choose…</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option><option>11th</option><option>12th</option><option>College</option><option>Other</option></select></div>
+  </div>
+  <div class="err" id="dErr"></div>
+  <div class="bar"><button class="btn" type="submit">Continue to Level 1</button><button class="btn ghost" type="button" data-home>Back</button></div>
+ </form>
+</div></section>
+
+<!-- LEVEL 1 -->
+<section id="v-l1" class="band hide"><div class="narrow panel">
+ <h2>Cyber Quiz Level 1</h2>
+ <p class="hint">Type your decoded answer in the space after each line. Spacing, capitals and punctuation don't matter. Codes 1–4 must be correct to unlock Level 2.</p>
+ <div id="l1Status"></div>
+ <form id="fL1" novalidate>
+  <div class="q" id="q1-1"><h3><span class="n">Code 1:</span> Decipher this code <span data-r="1"></span></h3>
+   <p class="hint">Hint: Z → A; + → 1; = → 9; $ → 4; &amp; → 7</p><div data-lines="1"></div></div>
+  <div class="q" id="q1-2"><h3><span class="n">Code 2:</span> Morse code <span data-r="2"></span></h3><div data-lines="2"></div></div>
+  <div class="q" id="q1-3"><h3><span class="n">Code 3:</span> Unscramble this message <span data-r="3"></span></h3>
+   <p class="hint">Hints: The numbers in the sentence are correct; all other words are scrambled. The answer begins with “THE” and ends with “DC”.</p><div data-lines="3"></div></div>
+  <div class="q" id="q1-4"><h3><span class="n">Code 4:</span> ENIGMA <span data-r="4"></span></h3>
+   <div class="cipher">LPMW LML,
+
+U AUQQ VFAP QF AIKV, XIN NPMKVUTZ VPWP VMQ XPPT RFTLPWOID. AJ QNILPTNQ MWP UNKWPLUBDJ NMDPTNPL MTL OIDD FO EFNPNTUMD. U NWIDJ XPDUPHP AMTJ FO NVPA RUDD XPKFAP NVP TPBN ZPTPWMNUFT FO NFE UN MTL KJXPWQKWIWUNJ EWFOEQQUFTMDQ. U VFEP NF HUQUN VFAP QFFT.
+
+DFVP,
+QUAWUNU</div>
+   <p class="hint">Hint: This is a letter from me to my Dad. And my name is Simriti.</p>
+   <textarea id="c4" rows="7" aria-label="Code 4 answer"></textarea></div>
+  <div class="q"><h3><span class="n">Bonus:</span> Coding challenge (optional)</h3>
+   <p class="hint">Pick one of Codes 5, 6 or 7 if you'd like to try it. This doesn't affect unlocking Level 2.</p>
+   <label for="optChoice">Which challenge?</label>
+   <select id="optChoice"><option value="">Skip the bonus</option><option>Code 5 – Pseudorandom XOR cipher</option><option>Code 6 – Python Caesar shift</option><option>Code 7 – 2-Rail transposition</option></select>
+   <details class="opt"><summary>Read the three challenges</summary>
+    <p><b>Code 5:</b> Generate a pseudorandom number sequence based on a key, preferably using the random module. Then XOR that sequence with the clear text to create ciphertext, and vice-versa.</p>
+    <p><b>Code 6:</b> Write a Python program that encrypts a secret text message by shifting each letter forward in the alphabet by a fixed numeric key (e.g., a key of 3 turns 'A' into 'D'). Non-alphabetic characters like spaces and punctuation should remain unchanged. The message is “CYBERSECURITY IS FUN”.</p>
+    <p><b>Code 7:</b> Without using a computer, encrypt a secret message using a 2-Rail Transposition Cipher. Write the letters in an alternating zig-zag across two lines (rails), then read off each line in turn. Example: “CYBER IS COOL” → Rail 1: C B R S O L · Rail 2: Y E I C O → ciphertext <b>CBRSOLYEICO</b>.</p>
+   </details>
+   <label for="optAns">Your code or answer</label><textarea id="optAns" rows="6" style="font-family:ui-monospace,Consolas,monospace"></textarea>
+  </div>
+  <div class="err" id="l1Err"></div>
+  <div class="bar"><button class="btn" type="submit" id="l1Submit">Submit Level 1</button><button class="btn ghost" type="button" data-home>Save &amp; exit</button></div>
+ </form>
+</div></section>
+
+<!-- LEVEL 1 PASSED -->
+<section id="v-l1pass" class="band hide"><div class="narrow panel" style="text-align:center">
+ <div class="big">🔓</div>
+ <h2>Level 1 cracked!</h2>
+ <p>All four codes are correct. Level 2 is now unlocked.</p>
+ <div id="rec1" style="text-align:left"></div>
+ <div class="bar" style="justify-content:center"><button class="btn" data-go="l2">I clicked Submit – start Level 2</button><button class="btn ghost" data-home>Later</button></div>
+</div></section>
+
+<!-- LEVEL 2 RECORD -->
+<section id="v-l2save" class="band hide"><div class="narrow panel">
+ <h2>Level 2 complete!</h2>
+ <div id="rec2"></div>
+ <div class="bar"><button class="btn" data-go="done">I clicked Submit – finish</button></div>
+</div></section>
+
+<!-- LEVEL 2 -->
+<section id="v-l2" class="band hide"><div class="narrow panel">
+ <h2>Cyber Quiz Level 2</h2>
+ <p class="hint">Write your answer in the space after each question. Answer every question to finish.</p>
+ <form id="fL2" novalidate><div id="l2Qs"></div>
+  <div class="err" id="l2Err"></div>
+  <div class="bar"><button class="btn" type="submit" id="l2Submit">Submit Level 2</button><button class="btn ghost" type="button" data-home>Save &amp; exit</button></div>
+ </form>
+</div></section>
+
+<!-- DONE -->
+<section id="v-done" class="band hide"><div class="wrap panel">
+ <h2>You've completed both levels. Well done!</h2>
+ <p>To learn more about the IT &amp; Cybersecurity program courses at USU Eastern, contact:</p>
+ <div class="contacts">
+  <div class="ct"><b>Brinley Bradley</b><div class="role">Advisor – Price</div><div><a href="tel:+14356135298">435-613-5298</a></div><div><a href="mailto:brinley.bradley@usu.edu">brinley.bradley@usu.edu</a></div></div>
+  <div class="ct"><b>Melissa Thomas</b><div class="role">Statewide Locations</div><div><a href="mailto:melissa.thomas@usu.edu">melissa.thomas@usu.edu</a></div></div>
+  <div class="ct"><b>Simriti Koul</b><div class="role">IT &amp; Cybersecurity Program Lecturer – Price</div><div><a href="tel:+14356135024">(435) 613-5024</a></div><div><a href="mailto:simriti.koul@usu.edu">simriti.koul@usu.edu</a></div></div>
+ </div>
+ <div class="bar"><button class="btn ghost" data-home>Back to start</button></div>
+</div></section>
+
+<footer>Cyber Quiz · IT &amp; Cybersecurity Program, Utah State University Eastern</footer>
+
+<script>
+{
+/* ===== SETTINGS ===== */
+/* Microsoft Form that records submissions (a Power Automate flow copies each one into Cyber_Quiz_Responses.xlsx) */
+const FORM_ID = "my81rGProkyc-fTEAEfO_6V2szpLE91DvsoXuECxXodURDZKTDlLSklEVUROR1Q0QTczUjE0OTEzUi4u";
+const FORM_FIELD = "r59befc9364c342f89019d5d13d806090";
+const SUBMIT_URL = FORM_ID ? "forms" : "";
+/* Share of each Level 1 code that must match (0.9 = 90%, forgives small typos) */
+const PASS_MATCH = 0.9;
+/* ========================================================================== */
+
+const KEY = ["VEhFIENFTlRSQUwgSU5URUxMSUdFTkNFIEFHRU5DWSBXQVMgQ1JFQVRFRCBJTiAxOTQ3IFdIRU4gUFJFU0lERU5UIFRSVU1BTiBTSUdORUQgVEhFIE5BVElPTkFMIFNFQ1VSSVRZIEFDVA==","VEhFIEZPVVIgRElSRUNUT1JBVEVTIE9GIFRIRSBDSUEgQVJFIFRIRSBOQ1MsIERJLCBEUywgQU5EIERTJlQu","VEhFIEZJUlNUIENJQSBIRUFEUVVBUlRFUlMgQlVJTERJTkcgSU4gMTk0NyBXQVMgTE9DQVRFRCBBVCAyNDMwIEUgU1RSRUVULCBOVyBJTiBXQVNISU5HVE9OLCBEQw==","REVBUiBEQUQsIEkgTUlTUyBIT01FIFNPIE1VQ0gsIEJVVCBURUFDSElORyBIRVJFIEhBUyBCRUVOIFdPTkRFUkZVTC4gTVkgU1RVREVOVFMgQVJFIElOQ1JFRElCTFkgVEFMRU5URUQgQU5EIEZVTEwgT0YgUE9URU5USUFMLiBJIFRSVUxZIEJFTElFVkUgTUFOWSBPRiBUSEVNIFdJTEwgQkVDT01FIFRIRSBORVhUIEdFTkVSQVRJT04gT0YgVE9QIElUIEFORCBDWUJFUlNFQ1VSSVRZIFBST0ZFU1NJT05BTFMuIEkgSE9QRSBUTyBWSVNJVCBIT01FIFNPT04uIExPVkUsIFNJTVJJVEk="].map(s=>atob(s));
+const L1 = {
+ 1:["G S V X V M G I Z O","R M G V O O R T V M X V Z T V M X B","D Z H X I V Z G V W R M","+ = $ & D S V M","K I V H R W V M G G I F N Z M","H R T M V W G S V","M Z G R L M Z O H V X F I R G B Z X G"],
+ 2:["- .... .   ..-. --- ..- .-.","-.. .. .-. . -.-. - --- .-. .- - . ...","--- ..-.   - .... .   -.-. .. .-   .- .-. .","- .... .   -. -.-. ... --..--   -.. .. --..--","-.. ... --..--   .- -. -..   -.. ... & - .-.-.-"],
+ 3:["H E T  S F R I T  I C A  Q S T U D H E R A E A R  D G I L I B U N  N I  1947  S W A","C E D T O L A T A  2430  E  E R T S E T,  W N  N I  N O T W H A G S N I,  C D"]
+};
+const L2 = [
+ {t:"One of the earliest uses of the Internet was sending simple messages, as the capability for sharing cat videos had not yet been developed. In 1952, Charlotte transmitted a message via the web for Wilbur, the first occurrence of such. There's even a song about it. Use these hints to decipher Charlotte's words below:", img:true, rows:4},
+ {t:"One of the most hyped software releases of all time was for Windows 95. The marketing campaign was estimated at $1 billion, promoted with the Rolling Stones' “Start Me Up,” celebrities, and lighting up the Empire State Building in the Windows logo colors. Highlighting the multimedia capabilities of Windows 95, a Weezer music video was included on the installation CD (unbeknownst to the band, but likely a significant catalyst in their swift rise to popularity). In the Weezer video, a homophone relating to a common type of cyberattack can be heard twice. What is this cyberattack technique called?", hint:"8 letters", input:true},
+ {t:"Long before email, messages traveled at the speed of a galloping horse, a sailing ship, or a flying pigeon. The invention of the electrical telegraph enabled messages to be sent over long distances much more quickly than they could be carried. Upon arriving at the receiving station, encoded telegraphed messages could be converted to printed telegrams (a precursor to modern texting) and physically delivered to a local recipient. Fortunately, phishing and spam messages were not nearly the incessant annoyance that they are today. Decode the following message:", c:"--. .-. --- -. ... ..-. . .-.. -..   /   -.-. .. .--. .... . .-.", rows:2},
+ {t:"Soon after becoming a common method of communication, email was used by devious and malevolent individuals to send computer viruses and other forms of malware. While early viruses were often benign pranks, modern malware has shifted towards data theft, financial gain, and destruction. Ransomware has become especially prevalent — a specific type of malware designed to hold a victim's data hostage until a ransom is paid. Typically, files are encrypted, making them unreadable without the attacker's private key. “Listen all y'all, it's a sabotage!”\n\nYour keen detection skills are required. In the Beastie Boys' “Sabotage” music video, observe the room number from which the criminal exits and also the number to which the hour hand on the clock is pointing. Concatenate these two numbers in this order to form the decryption key.", hint:"4 digits", input:true},
+ {t:"Use the clues from the prior two questions to decrypt this message:", c:"Aoz eklq vgvjz telzgt gmknl skni", rows:2},
+ {t:"The Smashing Pumpkins are a very relevant band to mention here. First, they are playing in Utah during the week of SAINTCON. Second, their imagery fits well with the upcoming Halloween holiday. Third and most importantly, the Smashing Pumpkins' lyrics frequently echo cybersecurity metaphors.\n\nThey're no strangers to the need for security. In 2023, their yet-to-be-released album was stolen in a cyberattack, resulting in the band paying a ransom to prevent their music from being exposed.\n\nIn the song “Bullet with Butterfly Wings” some of the lyrical meanings are apparent, as in “The world is a vampire, sent to drain.” Others, less so. For example, “Despite all my rage, I am still just a rat in a cage!” is an analogy to sandboxing and application whitelisting, emphasizing that an unknown process or binary should be treated like a caged rat.\n\nDecipher the below message, using the lyrics to “Zero” as the key.", c:"Word 1 (8 letters):  1  4  7  9  77  12  26  119\nWord 2 (11 letters): 5  3  10  28  30  13  16  11  86  89  2", rows:2},
+ {t:"Some musicians have included visual secret messages in their works, in either video or physical items. One example is by the English rock band New Order. Their original 12-inch single of “Blue Monday” (noteworthy for being the best-selling 12-inch single in history) was issued in a die-cut sleeve designed to resemble a 5¼-inch floppy disk, a popular magnetic storage format at the time. The cover features no words but instead has a code in the form of colored blocks containing the artist, song, and label information.", two:["What is the topmost color of the code on the “Blue Monday” sleeve?","In 1988, a radio-friendly remix was issued as “Blue Monday 88.” The accompanying music video featured many different animals. Which animal is most prominently shown in the music video?"]},
+ {t:"Unscrupulous actors employ many ways to manipulate their unsuspecting victims. Pig butchering has become the top cybercrime threat by monetary loss, accounting for tens of billions of losses in US dollars, overtaking ransomware and business email compromise (BEC). A pig butchering scam is a form of online relationship or investment fraud in which perpetrators cultivate fake romantic or social relationships before convincing a victim to invest money, often in fraudulent cryptocurrency schemes. The highest losses are reported from adults ages 30–49 (not elderly populations as commonly believed). A disturbing dimension of this type of crime is the strong connection to human trafficking and violence, forcing imprisoned workers to perpetrate these crimes.\n\nInvestment scams and romance scams have existed long before the Internet and even electricity, though they are now amplified by modern technologies. Incidentally, the alternative rock band Bush named their 1994 debut album “Sixteen Stone” in reference to a romance scam which victimized a friend.\n\nExamine the “Sixteen Stone” album cover. This will be the source of our secret key. (If you don't happen to have your copy with you, find a photo online.) All those ones and zeros represent a positive X-Y coordinate plane, the bottom-left digit being (1,1). Beginning with point (3,8) record 8 values in sequence moving right. Decode this binary number to its ASCII character. Repeat the process for points (2,11) and (5,14).\n\nCombine the characters in this order to form the encryption key: [(3,8) (2,11) (5,14) (5,14) (2,11) (3,8)]", hint:"6 characters", input:true},
+ {t:"We all have preferences. Favorite colors, favorite words, favorite foods, favorite ciphers. Speaking of pig butchering, there's strong evidence to suggest that the band ABBA, one of the most popular musical groups of all time, really likes BAcon. Use this clue to decipher the following message:", c:"BABAB ABAAA AABBA AABAA ABBAB AABAA BAAAB AABAA AAABA ABAAA ABBBB AABBB AABAA BAAAB", rows:2},
+ {t:"Use the information from the two prior questions to decrypt the message below:", c:"Db'l gwo rptm pvkxxga oj ghn, jpo php gjp zxtko ow bm bcvb ftbozzl.", rows:2}
+];
+const PIG = "data:image/png;base64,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";
+
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+function sim(a,b){ if(!a.length&&!b.length) return 1; let p=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+ return 1-p[b.length]/Math.max(a.length,b.length); }
+
+let S = {details:null,l1Pass:false,l1Attempts:0,l2Done:false,draft1:{},draft2:{}};
+try{ Object.assign(S, JSON.parse(localStorage.getItem("cyberquiz")||"{}")); }catch(e){}
+const save = ()=>{ try{ localStorage.setItem("cyberquiz",JSON.stringify(S)); }catch(e){} };
+if(!SUBMIT_URL) $("previewBar").classList.remove("hide");
+
+/* wheel letters */
+{ const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ"; let o="",n="";
+  for(let i=0;i<26;i++){ const a=(i/26)*2*Math.PI-Math.PI/2;
+   o+=`<text x="${(200+172*Math.cos(a)).toFixed(1)}" y="${(207+172*Math.sin(a)).toFixed(1)}">${A[i]}</text>`;
+   n+=`<text x="${(200+124*Math.cos(a)).toFixed(1)}" y="${(206+124*Math.sin(a)).toFixed(1)}">${A[(i+3)%26]}</text>`; }
+  $("outer").innerHTML=o; $("inner").innerHTML=n; }
+
+/* build Level 1 line inputs */
+for(const k of [1,2,3]){ const box=document.querySelector(`[data-lines="${k}"]`);
+ box.innerHTML = L1[k].map((l,i)=>`<div class="line"><div class="cipher">${esc(l)}</div><input data-c="${k}" data-i="${i}" aria-label="Code ${k} line ${i+1} answer" placeholder="Your answer"></div>`).join(""); }
+
+/* build Level 2 */
+$("l2Qs").innerHTML = L2.map((q,i)=>{ const n=i+1; let h=`<div class="q"><h3><span class="n">Question ${n}</span></h3>`+
+ q.t.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("");
+ if(q.img) h+=`<img class="pig" src="${PIG}" alt="Pigpen cipher message for Question 1" width="931" height="361">`;
+ if(q.c) h+=`<div class="cipher">${esc(q.c)}</div>`;
+ if(q.two) h+=q.two.map((t,j)=>`<label for="a${n}${"ab"[j]}">${esc(t)}</label><input id="a${n}${"ab"[j]}" data-q="${n}${"ab"[j]}">`).join("");
+ else if(q.input) h+=`<label for="a${n}">Your answer${q.hint?` <span class="hint">(${esc(q.hint)})</span>`:""}</label><input id="a${n}" data-q="${n}">`;
+ else h+=`<label for="a${n}">Your answer</label><textarea id="a${n}" data-q="${n}" rows="${q.rows||3}"></textarea>`;
+ return h+`</div>`; }).join("");
+
+/* drafts */
+document.addEventListener("input",e=>{ const t=e.target;
+ if(t.dataset.c){ S.draft1[t.dataset.c+"-"+t.dataset.i]=t.value; save(); }
+ else if(t.id==="c4"||t.id==="optAns"||t.id==="optChoice"){ S.draft1[t.id]=t.value; save(); }
+ else if(t.dataset.q){ S.draft2[t.dataset.q]=t.value; save(); } });
+function restore(){ document.querySelectorAll("[data-c]").forEach(el=>el.value=S.draft1[el.dataset.c+"-"+el.dataset.i]||"");
+ ["c4","optAns","optChoice"].forEach(id=>$(id).value=S.draft1[id]||"");
+ document.querySelectorAll("[data-q]").forEach(el=>el.value=S.draft2[el.dataset.q]||""); }
+
+/* views */
+const views=["home","details","l1","l1pass","l2","l2save","done"];
+function show(v){ views.forEach(x=>$("v-"+x).classList.toggle("hide",x!==v)); refreshHome(); window.scrollTo(0,0); }
+function refreshHome(){
+ $("t1").textContent = S.l1Pass?"Completed":"Open"; $("t1").classList.toggle("ok",S.l1Pass);
+ $("go1").textContent = S.l1Pass?"Review Level 1":"Start Level 1";
+ $("go1").disabled = S.l1Pass;
+ $("lv2").classList.toggle("locked",!S.l1Pass);
+ $("t2").textContent = S.l2Done?"Completed":(S.l1Pass?"Unlocked":"Locked"); $("t2").classList.toggle("ok",S.l1Pass);
+ $("go2").disabled = !S.l1Pass;
+ $("go2").textContent = S.l2Done?"See next steps":(S.l1Pass?"Start Level 2":"Solve Level 1 first");
+ $("resetLink").classList.toggle("hide",!S.details); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-home],[data-go]"); if(!b) return;
+ if(b.dataset.go) show(b.dataset.go); else show("home"); });
+$("go1").onclick=()=>show(S.details?"l1":"details");
+$("go2").onclick=()=>{ if(!S.l1Pass) return; show(S.l2Done?"done":"l2"); };
+$("resetLink").onclick=e=>{ e.preventDefault(); S={details:null,l1Pass:false,l1Attempts:0,l2Done:false,draft1:{},draft2:{}}; save(); restore(); show("home"); };
+
+/* details */
+$("fDetails").onsubmit=e=>{ e.preventDefault();
+ const d={name:$("dName").value.trim(),email:$("dEmail").value.trim(),school:$("dSchool").value.trim(),grade:$("dGrade").value};
+ if(!d.name||!d.school||!d.grade) return $("dErr").textContent="Please fill in every field.";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return $("dErr").textContent="Please enter a valid email address.";
+ $("dErr").textContent=""; S.details=d; save(); show("l1"); };
+
+/* recording: open the pre-filled Microsoft Form inside the page */
+function formUrl(level,row){
+ const cut=(v,n)=>{ v=String(v==null?"":v); return v.length>n?v.slice(0,n)+"…":v; };
+ let r=row.map(v=>cut(v,900)), json=JSON.stringify({level,row:r});
+ if(json.length>3800){ r[r.length-1]=cut(r[r.length-1],Math.max(0,900-(json.length-3800))); json=JSON.stringify({level,row:r}); }
+ return `https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=${FORM_ID}&${FORM_FIELD}=${encodeURIComponent(json)}&embed=true`; }
+function record(boxId,level,row){
+ const box=$(boxId);
+ if(!SUBMIT_URL){ box.innerHTML=`<p class="hint">Preview mode: answers are not recorded.</p>`; return; }
+ const url=formUrl(level,row);
+ box.innerHTML=`<div class="note"><b>One last step:</b> click <b>Submit</b> at the bottom of the form below to record your answers with your instructor.</div>
+  <iframe class="rec" src="${esc(url)}" title="Record your answers" loading="eager"></iframe>
+  <p class="hint">Form not showing? <a href="${esc(url.replace("&embed=true",""))}" target="_blank" rel="noopener">Open it in a new tab</a>, click Submit, then come back.</p>`; }
+const send=async()=>true;
+const stamp=()=>{ const d=new Date(),p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+const who=()=>[S.details.name,S.details.email,S.details.school,S.details.grade];
+
+/* Level 1 */
+$("fL1").onsubmit=async e=>{ e.preventDefault();
+ const ans={}; for(const k of [1,2,3]) ans[k]=[...document.querySelectorAll(`[data-c="${k}"]`)].map(x=>x.value.trim()).join(" ").trim();
+ ans[4]=$("c4").value.trim();
+ if(![1,2,3,4].every(k=>ans[k])) return $("l1Err").textContent="Please answer Codes 1–4 before submitting.";
+ $("l1Err").textContent=""; $("l1Submit").disabled=true; $("l1Submit").textContent="Checking…";
+ const ok={}; for(const k of [1,2,3,4]) ok[k]=sim(norm(ans[k]),norm(KEY[k-1]))>=PASS_MATCH;
+ const score=[1,2,3,4].filter(k=>ok[k]).length, pass=score===4;
+ S.l1Attempts++; save();
+ const row=[stamp(),S.l1Attempts,...who(),pass?"PASSED":"Not yet",score,ans[1],ok[1]?"Correct":"Incorrect",ans[2],ok[2]?"Correct":"Incorrect",ans[3],ok[3]?"Correct":"Incorrect",ans[4],ok[4]?"Correct":"Incorrect",$("optChoice").value||"Skipped",$("optAns").value.trim()];
+ const saved=true;
+ $("l1Submit").disabled=false; $("l1Submit").textContent="Submit Level 1";
+ [1,2,3,4].forEach(k=>{ const s=document.querySelector(`[data-r="${k}"]`); s.className="res "+(ok[k]?"ok":"no"); s.textContent=ok[k]?"Correct":"Not quite"; });
+ if(!saved) $("l1Err").textContent="We couldn't save this attempt. Please check your connection and submit again.";
+ if(pass){ S.l1Pass=true; save(); show("l1pass"); record("rec1",1,row); }
+ else { $("l1Status").innerHTML=`<div class="note warn"><b>${score} of 4 codes correct.</b> The codes marked “Not quite” need another look. Fix them and submit again.</div>`;
+   const first=[1,2,3,4].find(k=>!ok[k]); $("q1-"+first).scrollIntoView({behavior:"smooth",block:"start"}); } };
+
+/* Level 2 */
+$("fL2").onsubmit=async e=>{ e.preventDefault();
+ const f=[...document.querySelectorAll("[data-q]")]; const miss=f.find(x=>!x.value.trim());
+ if(miss){ $("l2Err").textContent="Please answer every question before submitting."; miss.focus(); return; }
+ $("l2Err").textContent=""; $("l2Submit").disabled=true; $("l2Submit").textContent="Submitting…";
+ const v=id=>$("a"+id).value.trim();
+ const row=[stamp(),...who(),v(1),v(2),v(3),v(4),v(5),v(6),v("7a"),v("7b"),v(8),v(9),v(10)];
+ const saved=true;
+ $("l2Submit").disabled=false; $("l2Submit").textContent="Submit Level 2";
+ if(!saved) return $("l2Err").textContent="We couldn't save your answers. Please check your connection and submit again.";
+ S.l2Done=true; save(); show("l2save"); record("rec2",2,row); };
+
+/* start */
+if(S.details){ $("dName").value=S.details.name; $("dEmail").value=S.details.email; $("dSchool").value=S.details.school; $("dGrade").value=S.details.grade; }
+restore(); show("home");
+}
+</script>
+</body>
+</html>
