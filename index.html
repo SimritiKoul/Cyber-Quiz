@@ -34,7 +34,7 @@ header.top .sp{flex:1}
 .wheel .spin{transform-origin:200px 200px;animation:turn 40s linear infinite}
 @keyframes turn{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.wheel .spin{animation:none}}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
 .lv{background:#16304d;border:1px solid #2b4a6d;border-radius:14px;padding:18px}
 .lv h3{color:#fff;margin-bottom:.2em}.lv p{margin:.2em 0 .9em;font-size:15px}
 .lv.locked{opacity:.75}.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:#244668;color:#cfe3f7;margin-bottom:8px}
@@ -73,7 +73,12 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px 36px
 .hide{display:none!important}
 .preview{background:#fff4d6;color:#5a3d00;font-size:14px;text-align:center;padding:6px 12px}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.wheel{max-width:300px;order:-1}.contacts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cards,.grid2{grid-template-columns:minmax(0,1fr)}}
+.course{display:inline-block;font-size:13px;font-weight:600;color:var(--tealD);background:var(--field);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 0 8px}
+.log{font:500 13px/1.55 ui-monospace,Consolas,monospace;background:#0f2439;color:#d9e6f2;border-radius:10px;padding:12px 14px;margin:8px 0;overflow-x:auto;white-space:pre}
+.tbl{border-collapse:collapse;margin:8px 0;font-size:15px}.tbl th,.tbl td{border:1px solid var(--line);padding:6px 12px;text-align:left}.tbl td.m{font-family:ui-monospace,Consolas,monospace}
+.pt{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:10px 0}.pt label{margin:0}
 </style>
 </head>
 <body>
@@ -85,10 +90,11 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px 36px
  <div class="band hero"><div class="wrap">
   <div>
    <h1>Can you crack the code?</h1>
-   <p>Two levels of ciphers, codes and cyber history from the IT &amp; Cybersecurity program at USU Eastern. Solve Level 1 to unlock Level 2, then find out where your skills can take you.</p>
+   <p>Three levels of ciphers, codes and real cybersecurity skills from the IT &amp; Cybersecurity program at USU Eastern. Solve each level to unlock the next, then find out where your skills can take you.</p>
    <div class="cards">
     <div class="lv"><span class="tag" id="t1">Open</span><h3>Cyber Quiz Level 1</h3><p>Atbash, Morse, a scramble and a substitution letter.</p><button class="btn" id="go1">Start Level 1</button></div>
     <div class="lv locked" id="lv2"><span class="tag" id="t2">Locked</span><h3>Cyber Quiz Level 2</h3><p>Pigpen, Bacon, music-video sleuthing and more.</p><button class="btn" id="go2" disabled>Solve Level 1 first</button></div>
+    <div class="lv locked" id="lv3"><span class="tag" id="t3">Locked</span><h3>Cyber Quiz Level 3</h3><p>Subnets, server logs, file forensics and a hidden DNS message.</p><button class="btn" id="go3" disabled>Finish Level 2 first</button></div>
    </div>
   </div>
   <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Cipher wheel">
@@ -167,7 +173,26 @@ QUAWUNU</div>
 <!-- LEVEL 2 RECORD -->
 <section id="v-l2save" class="band hide"><div class="narrow panel">
  <h2>Level 2 complete!</h2>
+ <p>Level 3 is now unlocked.</p>
  <div id="rec2"></div>
+ <div class="bar"><button class="btn" data-go="l3">I clicked Submit – start Level 3</button><button class="btn ghost" data-home>Later</button></div>
+</div></section>
+
+<!-- LEVEL 3 -->
+<section id="v-l3" class="band hide"><div class="narrow panel">
+ <h2>Cyber Quiz Level 3</h2>
+ <p>Welcome to Level 3, codebreaker. Levels 1 and 2 were about ciphers and cyber history. Level 3 puts you in the seat of a working IT and cybersecurity professional: you will read router logs, carve up subnets, inspect file signatures, catch a brute-force attacker, price a risk and decode data smuggled out through DNS.</p>
+ <p class="hint">Each question previews a course in USU's Networking and Cybersecurity Technical Certificate (TEIT) or the Cybersecurity Certificate (TESY). Write your answer in the space after each question. Search engines, calculators and online decoders (such as CyberChef) are allowed; no programming is required. Some answers unlock later questions, so keep them handy.</p>
+ <form id="fL3" novalidate><div id="l3Qs"></div>
+  <div class="err" id="l3Err"></div>
+  <div class="bar"><button class="btn" type="submit" id="l3Submit">Submit Level 3</button><button class="btn ghost" type="button" data-home>Save &amp; exit</button></div>
+ </form>
+</div></section>
+
+<!-- LEVEL 3 RECORD -->
+<section id="v-l3save" class="band hide"><div class="narrow panel">
+ <h2>Level 3 complete!</h2>
+ <div id="rec3"></div>
  <div class="bar"><button class="btn" data-go="done">I clicked Submit – finish</button></div>
 </div></section>
 
@@ -183,7 +208,8 @@ QUAWUNU</div>
 
 <!-- DONE -->
 <section id="v-done" class="band hide"><div class="wrap panel">
- <h2>You've completed both levels. Well done!</h2>
+ <h2>You've completed all three levels. Well done!</h2>
+ <p>Congratulations! You have previewed the skills taught across USU's Networking and Cybersecurity Technical Certificate and Cybersecurity Certificate. This is where your career in cyber can start.</p>
  <p>To learn more about the IT &amp; Cybersecurity program courses at USU Eastern, contact:</p>
  <div class="contacts">
   <div class="ct"><b>Brinley Bradley</b><div class="role">Advisor – Price</div><div><a href="tel:+14356135298">435-613-5298</a></div><div><a href="mailto:brinley.bradley@usu.edu">brinley.bradley@usu.edu</a></div></div>
@@ -225,6 +251,71 @@ const L2 = [
  {t:"Use the information from the two prior questions to decrypt the message below:", c:"Db'l gwo rptm pvkxxga oj ghn, jpo php gjp zxtko ow bm bcvb ftbozzl.", rows:2}
 ];
 const PIG = "data:image/png;base64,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";
+const L3 = [
+ {t:"Peeling the onion", c:"TEIT 1100 Introduction to Networking",
+  h:`<p>Every message you send travels down the OSI model on your computer and back up on the receiver's. Data is wrapped, or encapsulated, at each layer like the layers of an onion. Identify the OSI layer where each device or protocol below does its job, then take the letter at the given position in that layer's name (for example, layer 7 Application, letter 1 = A).</p>
+<ol><li>A router forwarding an IP packet, letter 2</li><li>A router forwarding an IP packet, letter 1</li><li>A fiber-optic cable, letter 6</li><li>TCP, letter 2</li><li>A fiber-optic cable, letter 3</li><li>A hub or repeater, letter 1</li><li>UDP, letter 1</li></ol>`,
+  p:[["1","What word do the seven letters spell? (7 letters)"]]},
+ {t:"The hex in the log", c:"TEIT 1170 Computer Networks I",
+  h:`<p>A firewall's raw log stores source IP addresses in hexadecimal to save space. One suspicious entry reads:</p><div class="cipher">SRC=C0A80A65</div>`,
+  p:[["2a","a) Convert the address to dotted-decimal notation."],["2b","b) Write the first octet in 8-bit binary."],["2c","c) Is this a public or a private address?"]]},
+ {t:"Slicing the network", c:"TEIT 2170 Computer Networks II",
+  h:`<p>A network administrator gives a new security camera the address <b>172.16.45.130/26</b>. Before adding firewall rules, she needs to know exactly which subnet the camera lives on.</p>`,
+  p:[["3a","a) Subnet mask in dotted-decimal"],["3b","b) Network address"],["3c","c) Broadcast address"],["3d","d) Number of usable host addresses in this subnet"]]},
+ {t:"Ports of call", c:"TEIT 2200 Security+ and TEIT 1170 Computer Networks I",
+  h:`<p>Security analysts memorize well-known port numbers the way pilots memorize radio frequencies. Replace each port number with the protocol that uses it by default, then take the first letter of each protocol's abbreviation. The two words name an activity that every security-aware organization runs to train its staff.</p><div class="cipher">Word 1: 110 · 80 · 143 · 22 · 80
+Word 2: 53 · 3389 · 143 · 389 · 389</div>`,
+  p:[["4","Your answer (5 letters, 5 letters)"]]},
+ {t:"Drives that refuse to die", c:"TEIT 1200 A+ Core 1",
+  h:`<p>A small office buys a storage server with five 4 TB hard drives and wants to survive a drive failure without losing data.</p>`,
+  p:[["5a","a) Configured as RAID 5 (striping with single parity), how much usable storage do they get? (TB)"],["5b","b) Configured as RAID 6 (striping with double parity), how much usable storage do they get? (TB)"],["5c","c) How many drives can fail at the same time in RAID 6 without data loss?"]]},
+ {t:"The help-desk toolkit", c:"TEIT 1210 A+ Core 2",
+  h:`<p>A user's Windows laptop is acting strangely after a malware cleanup. Fill in the built-in Windows command-line tool that fits each step of your troubleshooting.</p>`,
+  p:[["6a","a) Scan and repair corrupted Windows system files: ____ /scannow"],["6b","b) Clear a possibly poisoned DNS resolver cache: ____ /flushdns"],["6c","c) Re-apply the organization's security policies immediately: ____ /force"],["6d","d) List active network connections and listening ports to spot a hidden backdoor: ____ -ano"]]},
+ {t:"Permission granted", c:"TEIT 1300 Linux Foundations and TEIT 2300 Linux+",
+  h:`<p>On a Linux server, every file has read (r), write (w) and execute (x) permissions for its owner, its group and everyone else. Administrators often set them with octal numbers using the chmod command.</p>`,
+  p:[["7a","a) Convert rwxr-x--- to octal"],["7b","b) Convert rw-r--r-- to octal"],["7c","c) Modern Linux systems keep users' password hashes out of the world-readable /etc/passwd file. They are stored instead in the file /etc/____, which only root can read. (6 letters) Keep this answer: you will need it in Question 15."]]},
+ {t:"Head in the clouds", c:"TEIT 1400 Introduction to Cloud",
+  h:`<p>Cloud services are sold in three main models: Infrastructure as a Service (IaaS), Platform as a Service (PaaS) and Software as a Service (SaaS). Write the model that best fits each example.</p>`,
+  p:[["8a","a) Students check their USU email in Microsoft Outlook on the web"],["8b","b) A company rents an Amazon EC2 virtual machine and installs its own operating system and applications"],["8c","c) A developer uploads code to Google App Engine, which handles the servers and runtime automatically"],["8d","d) Under the shared responsibility model, who must patch the guest operating system in example b, the cloud provider or the customer?"]]},
+ {t:"The triad under attack", c:"TEIT 2200 Security+",
+  h:`<p>The CIA triad (confidentiality, integrity, availability) and AAA (authentication, authorization, accounting) are the foundation of Security+. Name the single principle most directly affected or demonstrated in each scenario.</p>`,
+  p:[["9a","a) Ransomware encrypts a hospital's patient records and the staff cannot open them"],["9b","b) A student breaks into the grading system and changes a C to an A"],["9c","c) A stolen laptop exposes thousands of customers' Social Security numbers"],["9d","d) A badge reader logs the name and time of every person entering the server room"]]},
+ {t:"Files that lie", c:"TESY 4840 Security and Digital Forensics",
+  h:`<p>Renaming a file does not change what is inside it. Forensic investigators read the first few bytes of a file, its magic number or file signature, to learn its true type. On a suspect's USB drive you find these four files. (Hint: convert the hex bytes to ASCII text.)</p>
+<table class="tbl"><tr><th>File name</th><th>First bytes (hex)</th></tr><tr><td>vacation.txt</td><td class="m">50 4B 03 04</td></tr><tr><td>notes.docx</td><td class="m">25 50 44 46</td></tr><tr><td>logo.gif</td><td class="m">FF D8 FF E0</td></tr><tr><td>readme.png</td><td class="m">89 50 4E 47</td></tr></table>`,
+  p:[["10a","a) What type of file is vacation.txt really?"],["10b","b) What type of file is notes.docx really?"],["10c","c) What type of file is logo.gif really?"],["10d","d) Which file name is the only one telling the truth?"]]},
+ {t:"Knock knock, who's there?", c:"TESY 4810 Computer Server Defense",
+  h:`<p>You are defending a Linux web server. Here is an excerpt from its authentication log, /var/log/auth.log:</p><div class="log">Dec 2 02:14:07 web01 sshd[4120]: Failed password for invalid user admin from 203.0.113.45 port 51122 ssh2
+Dec 2 02:14:09 web01 sshd[4122]: Failed password for root from 203.0.113.45 port 51130 ssh2
+Dec 2 02:14:11 web01 sshd[4124]: Failed password for root from 203.0.113.45 port 51138 ssh2
+Dec 2 02:14:12 web01 sshd[4126]: Failed password for invalid user test from 203.0.113.45 port 51141 ssh2
+Dec 2 02:14:14 web01 sshd[4128]: Failed password for backup from 203.0.113.45 port 51149 ssh2
+Dec 2 02:14:16 web01 sshd[4130]: Failed password for backup from 203.0.113.45 port 51152 ssh2
+Dec 2 02:14:19 web01 sshd[4133]: Accepted password for backup from 203.0.113.45 port 51160 ssh2
+Dec 2 08:02:55 web01 sshd[5210]: Accepted publickey for skoul from 10.0.1.25 port 49822 ssh2</div>`,
+  p:[["11a","a) Attacker's IP address"],["11b","b) Number of failed login attempts by the attacker"],["11c","c) Which account did the attacker compromise?"],["11d","d) What type of attack is this? A brute-force or ____ attack. (10 letters; it is named after a book of words)"],["11e","e) Name the popular open-source Linux tool that reads this log and automatically bans IP addresses after repeated failures (8 letters)"]]},
+ {t:"Reading the scan", c:"TESY 4820 Penetration Testing",
+  h:`<p>During an authorized penetration test, you run a service-version scan against a training target and receive this output:</p><div class="log">PORT     STATE SERVICE VERSION
+21/tcp   open  ftp     vsftpd 2.3.4
+22/tcp   open  ssh     OpenSSH 4.7p1 Debian 8ubuntu1
+80/tcp   open  http    Apache httpd 2.2.8 ((Ubuntu) DAV/2)
+3306/tcp open  mysql   MySQL 5.0.51a-3ubuntu5</div>`,
+  p:[["12a","a) Which nmap option produces the VERSION column?"],["12b","b) One of these versions was famously shipped with a hidden backdoor in 2011. Which service and version?"],["12c","c) When that backdoor is triggered, it opens a command shell on which TCP port?"],["12d","d) Before running any of these tests on a real organization's systems, a penetration tester must have written ____ from the owner. (13 letters)"]]},
+ {t:"Whispers over DNS", c:"TESY 4830 Network Defense and Traffic Analysis",
+  h:`<p>While reviewing captured traffic, you notice a workstation sending a burst of odd DNS lookups to a domain nobody recognizes:</p><div class="log">IVMEMSKM.cdn-update-check.net
+EBLESQJA.cdn-update-check.net
+IRHFG.cdn-update-check.net</div><p>Attackers sometimes hide stolen data in DNS queries, because DNS traffic is rarely blocked. The labels before the domain are Base32-encoded chunks of a message (Base32 uses only capital letters A–Z and digits 2–7, which suits case-insensitive DNS names).</p>`,
+  p:[["13a","a) Join the three chunks in order and decode them. What is the hidden message?"],["13b","b) This technique of smuggling data through DNS is called DNS ____. (9 letters)"],["13c","c) Standard DNS traffic travels on which port?"],["13d","d) …and over which transport protocol?"]]},
+ {t:"What is the risk worth?", c:"TESY 4760 Information Technology Management",
+  h:`<p>IT managers must turn threats into dollars to justify security budgets. A file server is worth $200,000. If ransomware hits it, about 25% of its value is lost (the exposure factor). Ransomware is expected to hit it once every two years.</p>`,
+  p:[["14a","a) Single loss expectancy (SLE = asset value × exposure factor), in $"],["14b","b) Annualized rate of occurrence (ARO)"],["14c","c) Annualized loss expectancy (ALE = SLE × ARO), in $"],["14d","d) A backup and endpoint-protection solution costs $15,000 per year and would reduce the ARO to 0.1. What is the new ALE, in $?"],["14e","e) After subtracting the control's annual cost, how much does the organization save each year, in $?"]]},
+ {t:"The final transmission", c:"TEIT 1050 Career and Workplace Relations, and all of the above",
+  h:`<p>You have reached the end of the challenge. The message below was encrypted with a Vigenère cipher. The key is your answer to Question 7c, written in capital letters. Skip spaces when applying the key.</p><div class="cipher">QVUU QUTLR FONWLR VHWJAS DH QKB EDGPWYN</div>`,
+  p:[["15","Decrypted message"]], rows:2}
+];
+const L3IDS = L3.flatMap(q=>q.p.map(x=>x[0]));
+const KEY3 = JSON.parse(atob("eyIxIjpbIkVOQ1JZUFQiXSwiMmEiOlsiMTkyMTY4MTAxMDEiXSwiMmIiOlsiMTEwMDAwMDAiXSwiMmMiOlsiUFJJVkFURSIsIn5QUklWQVRFIl0sIjNhIjpbIjI1NTI1NTI1NTE5MiJdLCIzYiI6WyIxNzIxNjQ1MTI4Il0sIjNjIjpbIjE3MjE2NDUxOTEiXSwiM2QiOlsiNjIiXSwiNCI6WyJQSElTSERSSUxMIl0sIjVhIjpbIjE2IiwiMTZUQiJdLCI1YiI6WyIxMiIsIjEyVEIiXSwiNWMiOlsiMiIsIlRXTyIsIjJEUklWRVMiLCJUV09EUklWRVMiXSwiNmEiOlsiU0ZDIiwiU0ZDRVhFIiwiU0ZDU0NBTk5PVyJdLCI2YiI6WyJJUENPTkZJRyIsIklQQ09ORklHRkxVU0hETlMiXSwiNmMiOlsiR1BVUERBVEUiLCJHUFVQREFURUZPUkNFIl0sIjZkIjpbIk5FVFNUQVQiLCJORVRTVEFUQU5PIl0sIjdhIjpbIjc1MCJdLCI3YiI6WyI2NDQiXSwiN2MiOlsiU0hBRE9XIiwiRVRDU0hBRE9XIl0sIjhhIjpbIlNBQVMiLCJ+U09GVFdBUkVBU0FTRVJWSUNFIl0sIjhiIjpbIklBQVMiLCJ+SU5GUkFTVFJVQ1RVUkVBU0FTRVJWSUNFIl0sIjhjIjpbIlBBQVMiLCJ+UExBVEZPUk1BU0FTRVJWSUNFIl0sIjhkIjpbIn5DVVNUT01FUiJdLCI5YSI6WyJBVkFJTEFCSUxJVFkiXSwiOWIiOlsiSU5URUdSSVRZIl0sIjljIjpbIkNPTkZJREVOVElBTElUWSJdLCI5ZCI6WyJBQ0NPVU5USU5HIiwifkFDQ09VTlRJTkciXSwiMTBhIjpbIn5aSVAiLCJ+RE9DWCIsIn5PRkZJQ0UiLCJ+V09SRCIsIn5YTFNYIiwiflBQVFgiXSwiMTBiIjpbIn5QREYiXSwiMTBjIjpbIn5KUEVHIiwifkpQRyJdLCIxMGQiOlsiflJFQURNRSJdLCIxMWEiOlsiMjAzMDExMzQ1Il0sIjExYiI6WyI2IiwiU0lYIl0sIjExYyI6WyJCQUNLVVAiXSwiMTFkIjpbIkRJQ1RJT05BUlkiLCJ+RElDVElPTkFSWSJdLCIxMWUiOlsiRkFJTDJCQU4iXSwiMTJhIjpbIlNWIiwiTk1BUFNWIl0sIjEyYiI6WyJ+VlNGVFBEIl0sIjEyYyI6WyI2MjAwIl0sIjEyZCI6WyJ+QVVUSE9SSVpBVElPTiIsIn5BVVRIT1JJU0FUSU9OIiwiflBFUk1JU1NJT04iLCJ+Q09OU0VOVCJdLCIxM2EiOlsiRVhGSUxWSUFETlMiXSwiMTNiIjpbIlRVTk5FTElORyIsIlRVTk5FTExJTkciXSwiMTNjIjpbIjUzIiwiUE9SVDUzIl0sIjEzZCI6WyJ+VURQIl0sIjE0YSI6WyI1MDAwMCIsIjUwMDAwMDAiXSwiMTRiIjpbIjA1IiwiNSIsIjEyIiwiSEFMRiJdLCIxNGMiOlsiMjUwMDAiLCIyNTAwMDAwIl0sIjE0ZCI6WyI1MDAwIiwiNTAwMDAwIl0sIjE0ZSI6WyI1MDAwIiwiNTAwMDAwIl0sIjE1IjpbIiVZT1VSQ1lCRVJDQVJFRVJTVEFSVFNBVFVTVUVBU1RFUk4iXX0="));
 
 const $ = id=>document.getElementById(id);
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -233,8 +324,9 @@ function sim(a,b){ if(!a.length&&!b.length) return 1; let p=Array.from({length:b
  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
  return 1-p[b.length]/Math.max(a.length,b.length); }
 
-let S = {details:null,l1Pass:false,l1Attempts:0,l2Done:false,draft1:{},draft2:{}};
+let S = {details:null,l1Pass:false,l1Attempts:0,l2Done:false,l3Done:false,draft1:{},draft2:{},draft3:{}};
 try{ Object.assign(S, JSON.parse(localStorage.getItem("cyberquiz")||"{}")); }catch(e){}
+S.draft3=S.draft3||{};
 const save = ()=>{ try{ localStorage.setItem("cyberquiz",JSON.stringify(S)); }catch(e){} };
 if(!SUBMIT_URL) $("previewBar").classList.remove("hide");
 
@@ -259,17 +351,23 @@ $("l2Qs").innerHTML = L2.map((q,i)=>{ const n=i+1; let h=`<div class="q"><h3><sp
  else h+=`<label for="a${n}">Your answer</label><textarea id="a${n}" data-q="${n}" rows="${q.rows||3}"></textarea>`;
  return h+`</div>`; }).join("");
 
+/* build Level 3 */
+$("l3Qs").innerHTML = L3.map((q,i)=>`<div class="q"><h3><span class="n">Question ${i+1}:</span> ${esc(q.t)}</h3><span class="course">Program connection: ${esc(q.c)}</span>${q.h}`+
+ q.p.map(([id,lab])=>`<div class="pt"><label for="b${id}">${esc(lab)}</label>`+(q.rows?`<textarea id="b${id}" data-q3="${id}" rows="${q.rows}"></textarea>`:`<input id="b${id}" data-q3="${id}" autocomplete="off">`)+`</div>`).join("")+`</div>`).join("");
+
 /* drafts */
 document.addEventListener("input",e=>{ const t=e.target;
  if(t.dataset.c){ S.draft1[t.dataset.c+"-"+t.dataset.i]=t.value; save(); }
  else if(t.id==="c4"||t.id==="optAns"||t.id==="optChoice"){ S.draft1[t.id]=t.value; save(); }
- else if(t.dataset.q){ S.draft2[t.dataset.q]=t.value; save(); } });
+ else if(t.dataset.q){ S.draft2[t.dataset.q]=t.value; save(); }
+ else if(t.dataset.q3){ S.draft3[t.dataset.q3]=t.value; save(); } });
 function restore(){ document.querySelectorAll("[data-c]").forEach(el=>el.value=S.draft1[el.dataset.c+"-"+el.dataset.i]||"");
  ["c4","optAns","optChoice"].forEach(id=>$(id).value=S.draft1[id]||"");
- document.querySelectorAll("[data-q]").forEach(el=>el.value=S.draft2[el.dataset.q]||""); }
+ document.querySelectorAll("[data-q]").forEach(el=>el.value=S.draft2[el.dataset.q]||"");
+ document.querySelectorAll("[data-q3]").forEach(el=>el.value=S.draft3[el.dataset.q3]||""); }
 
 /* views */
-const views=["home","details","l1","l1pass","l2","l2save","done"];
+const views=["home","details","l1","l1pass","l2","l2save","l3","l3save","done"];
 function show(v){ views.forEach(x=>$("v-"+x).classList.toggle("hide",x!==v)); refreshHome(); window.scrollTo(0,0); }
 function refreshHome(){
  $("t1").textContent = S.l1Pass?"Completed":"Open"; $("t1").classList.toggle("ok",S.l1Pass);
@@ -278,13 +376,19 @@ function refreshHome(){
  $("lv2").classList.toggle("locked",!S.l1Pass);
  $("t2").textContent = S.l2Done?"Completed":(S.l1Pass?"Unlocked":"Locked"); $("t2").classList.toggle("ok",S.l1Pass);
  $("go2").disabled = !S.l1Pass;
- $("go2").textContent = S.l2Done?"See next steps":(S.l1Pass?"Start Level 2":"Solve Level 1 first");
+ $("go2").disabled = !S.l1Pass||S.l2Done;
+ $("go2").textContent = S.l2Done?"Level 2 complete":(S.l1Pass?"Start Level 2":"Solve Level 1 first");
+ $("lv3").classList.toggle("locked",!S.l2Done);
+ $("t3").textContent = S.l3Done?"Completed":(S.l2Done?"Unlocked":"Locked"); $("t3").classList.toggle("ok",S.l2Done);
+ $("go3").disabled = !S.l2Done;
+ $("go3").textContent = S.l3Done?"See next steps":(S.l2Done?"Start Level 3":"Finish Level 2 first");
  $("resetLink").classList.toggle("hide",!S.details); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-home],[data-go]"); if(!b) return;
  if(b.dataset.go) show(b.dataset.go); else show("home"); });
 $("go1").onclick=()=>show(S.details?"l1":"details");
-$("go2").onclick=()=>{ if(!S.l1Pass) return; show(S.l2Done?"done":"l2"); };
-$("resetLink").onclick=e=>{ e.preventDefault(); S={details:null,l1Pass:false,l1Attempts:0,l2Done:false,draft1:{},draft2:{}}; save(); restore(); show("home"); };
+$("go2").onclick=()=>{ if(!S.l1Pass||S.l2Done) return; show("l2"); };
+$("go3").onclick=()=>{ if(!S.l2Done) return; show(S.l3Done?"done":"l3"); };
+$("resetLink").onclick=e=>{ e.preventDefault(); S={details:null,l1Pass:false,l1Attempts:0,l2Done:false,l3Done:false,draft1:{},draft2:{},draft3:{}}; save(); restore(); show("home"); };
 
 /* details */
 $("fDetails").onsubmit=e=>{ e.preventDefault();
@@ -340,6 +444,20 @@ $("fL2").onsubmit=async e=>{ e.preventDefault();
  $("l2Submit").disabled=false; $("l2Submit").textContent="Submit Level 2";
  if(!saved) return $("l2Err").textContent="We couldn't save your answers. Please check your connection and submit again.";
  S.l2Done=true; save(); show("l2save"); record("rec2",2,row); };
+
+/* Level 3: answers are recorded; an automatic score is added for the instructor (not shown to the student) */
+function check3(id,ans){ const a=norm(ans); if(!a) return false;
+ return (KEY3[id]||[]).some(v=> v[0]==="~"?a.includes(v.slice(1)) : v[0]==="%"?sim(a,v.slice(1))>=PASS_MATCH : a===v); }
+let warned3=false;
+$("fL3").onsubmit=e=>{ e.preventDefault();
+ const v=id=>$("b"+id).value.trim();
+ const blank=L3IDS.filter(id=>!v(id));
+ if(blank.length&&!warned3){ warned3=true; $("l3Err").textContent=`You left ${blank.length} answer${blank.length>1?"s":""} blank (${blank.join(", ")}). Fill ${blank.length>1?"them":"it"} in, or click Submit Level 3 again to submit anyway.`; $("b"+blank[0]).focus(); return; }
+ $("l3Err").textContent="";
+ const wrong=L3IDS.filter(id=>!check3(id,v(id)));
+ const row=[stamp(),...who(),`${L3IDS.length-wrong.length} / ${L3IDS.length}`,wrong.join(", ")||"None",...L3IDS.map(v)];
+ S.l3Done=true; save(); show("l3save"); record("rec3",3,row); };
+$("l3Qs").addEventListener("input",()=>{ warned3=false; });
 
 /* start */
 if(S.details){ $("dName").value=S.details.name; $("dEmail").value=S.details.email; $("dSchool").value=S.details.school; $("dGrade").value=S.details.grade; }
