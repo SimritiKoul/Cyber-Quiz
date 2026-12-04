@@ -27,6 +27,25 @@ a{color:var(--tealD)}
 header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);flex-wrap:wrap}
 header.top b{font-family:"Chakra Petch";font-size:19px;letter-spacing:.02em}header.top span{color:#a9c1dc;font-size:15px}
 header.top .sp{flex:1}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.lv.game{position:relative;background:linear-gradient(140deg,#2a1240,#16304d 70%);border:1px solid #ff3d5a88;box-shadow:0 0 0 1px #ff3d5a22,0 8px 24px rgba(255,61,90,.15)}
+.lv.game .gicon{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ff3d5a,#ff8a3d);color:#fff;box-shadow:0 4px 14px rgba(255,61,90,.45)}
+.lv.game .gicon svg{width:28px;height:28px}
+.lv.game h3{padding-right:52px}.lv.game .tag{background:#4a1d3b;color:#ffd1da}.lv.game .tag.ok{background:var(--teal);color:#062a26}
+.lv.game .btn{background:linear-gradient(135deg,#ff3d5a,#ff8a3d);color:#fff}
+.certs-band{padding-top:30px;padding-bottom:6px}
+.lv.game .btn:disabled{opacity:.5;filter:grayscale(.5);cursor:not-allowed}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)!important}}.certs-band h2{margin-bottom:4px}
+.certlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 4px}
+a.cert{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--panel,#fff);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .15s,transform .15s}
+a.cert:hover{border-color:var(--teal);transform:translateY(-2px)}
+a.cert .ci{flex:none;width:48px;height:48px;border-radius:12px;background:var(--navy);color:var(--teal);display:grid;place-items:center}a.cert .ci svg{width:28px;height:28px}
+a.cert b{display:block;font-size:16px;line-height:1.3}a.cert small{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
+a.cert .ext{margin-left:auto;color:var(--tealD);font-size:20px;font-weight:700}
+.certbox,.advisor{border:1px solid var(--line);background:var(--field);border-radius:14px;padding:14px 16px;margin:16px 0}
+.certbox .ch,.advisor .ch{font-weight:700;margin:0 0 4px;font-size:17px}.advisor p{margin:.2em 0}
+.advisor{border-left:4px solid #ff8a3d}
+@media(max-width:700px){.certlist{grid-template-columns:minmax(0,1fr)}}
 .gamebox{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--field);border-radius:14px;padding:14px 16px;margin:6px 0 18px}
 .gamebox .gi{flex:none;width:52px;height:52px;border-radius:12px;background:#0f2439;display:grid;place-items:center;font-size:28px}
 .gamebox p{margin:0;font-size:15px}.gamebox .btn{flex:none}
@@ -106,6 +125,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px 36px
     <div class="lv"><span class="tag" id="t1">Open</span><h3>Cyber Quiz Level 1</h3><p>Atbash, Morse, a scramble and a substitution letter.</p><button class="btn" id="go1">Start Level 1</button></div>
     <div class="lv locked" id="lv2"><span class="tag" id="t2">Locked</span><h3>Cyber Quiz Level 2</h3><p>Pigpen, Bacon, music-video sleuthing and more.</p><button class="btn" id="go2" disabled>Solve Level 1 first</button></div>
     <div class="lv locked" id="lv3"><span class="tag" id="t3">Locked</span><h3>Cyber Quiz Level 3</h3><p>Subnets, server logs, file forensics and a hidden DNS message.</p><button class="btn" id="go3" disabled>Finish Level 2 first</button></div>
+    <div class="lv game locked" id="lvG"><div class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.9 4.2a2.6 2.6 0 0 1-4.5 1.1L14.6 16H9.4l-1.9 2.3A2.6 2.6 0 0 1 3 17.2L2.1 13A5 5 0 0 1 7 7z" fill="currentColor"/><path d="M7 10v4M5 12h4" stroke="#1a0f2e" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="11" r="1.2" fill="#1a0f2e"/><circle cx="18" cy="13.3" r="1.2" fill="#1a0f2e"/></svg></div><span class="tag" id="tG">Locked</span><h3>Operation Red Team</h3><p>The cyber break-in game. Finding Level 3 tough? Quit it any time and play this instead.</p><button class="btn" id="goG" disabled>Unlocks with Level 3</button></div>
    </div>
   </div>
   <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Cipher wheel">
@@ -117,6 +137,14 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px 36px
    <path d="M200 140a34 34 0 0 1 34 34v18h8v62h-84v-62h8v-18a34 34 0 0 1 34-34zm0 16a18 18 0 0 0-18 18v18h36v-18a18 18 0 0 0-18-18z" fill="#18b6a6"/>
    <circle cx="200" cy="222" r="8" fill="#0f2439"/><rect x="196" y="224" width="8" height="16" rx="3" fill="#0f2439"/>
   </svg>
+ </div></div>
+ <div class="band certs-band"><div class="wrap">
+  <h2>Explore the certificates</h2>
+  <p class="hint">Like what you see? These are the programs where you learn every skill in this quiz.</p>
+  <div class="certlist">
+  <a class="cert" href="https://catalog.usu.edu/programs/eqS59saWdLamMQMMBGCB" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="11" width="6" height="5" rx="1" fill="currentColor"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span><b>Cybersecurity – Certificate</b><small>Penetration testing, server and network defense, digital forensics and IT management.</small></span><span class="ext" aria-hidden="true">↗</span></a>
+  <a class="cert" href="https://catalog.usu.edu/programs/GVCEzfYRSRXWOOsnOOtd" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6" fill="currentColor"/><circle cx="5" cy="18" r="2.6" fill="currentColor"/><circle cx="19" cy="18" r="2.6" fill="currentColor"/><path d="M12 7.6v4.4M12 12 6.6 16M12 12l5.4 4M7.6 18h8.8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span><b>Networking and Cybersecurity – Technical Certificate</b><small>Networking, A+, Linux, cloud and Security+ courses for an IT career.</small></span><span class="ext" aria-hidden="true">↗</span></a>
+  </div>
  </div></div>
 </section>
 
@@ -188,6 +216,9 @@ QUAWUNU</div>
  <div id="score2"></div>
  <p>Level 3 is now unlocked.</p>
  <div id="rec2"></div>
+ <div class="certbox"><p class="ch">🎓 Thinking about a future in cyber? View and register for one or both certificates:</p><div class="certlist">
+  <a class="cert" href="https://catalog.usu.edu/programs/eqS59saWdLamMQMMBGCB" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="11" width="6" height="5" rx="1" fill="currentColor"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span><b>Cybersecurity – Certificate</b><small>Penetration testing, server and network defense, digital forensics and IT management.</small></span><span class="ext" aria-hidden="true">↗</span></a>
+  <a class="cert" href="https://catalog.usu.edu/programs/GVCEzfYRSRXWOOsnOOtd" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6" fill="currentColor"/><circle cx="5" cy="18" r="2.6" fill="currentColor"/><circle cx="19" cy="18" r="2.6" fill="currentColor"/><path d="M12 7.6v4.4M12 12 6.6 16M12 12l5.4 4M7.6 18h8.8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span><b>Networking and Cybersecurity – Technical Certificate</b><small>Networking, A+, Linux, cloud and Security+ courses for an IT career.</small></span><span class="ext" aria-hidden="true">↗</span></a></div><p class="hint">Links open in a new tab.</p></div>
  <div class="bar"><button class="btn" data-go="l3">I clicked Submit – start Level 3</button><button class="btn ghost" data-home>Later</button></div>
 </div></section>
 
@@ -218,6 +249,10 @@ QUAWUNU</div>
  <h2>Level 3 complete!</h2>
  <div id="score3"></div>
  <div id="rec3"></div>
+ <div class="certbox"><p class="ch">🎓 Take the next step: view and register for one or both certificates:</p><div class="certlist">
+  <a class="cert" href="https://catalog.usu.edu/programs/eqS59saWdLamMQMMBGCB" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="11" width="6" height="5" rx="1" fill="currentColor"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span><b>Cybersecurity – Certificate</b><small>Penetration testing, server and network defense, digital forensics and IT management.</small></span><span class="ext" aria-hidden="true">↗</span></a>
+  <a class="cert" href="https://catalog.usu.edu/programs/GVCEzfYRSRXWOOsnOOtd" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6" fill="currentColor"/><circle cx="5" cy="18" r="2.6" fill="currentColor"/><circle cx="19" cy="18" r="2.6" fill="currentColor"/><path d="M12 7.6v4.4M12 12 6.6 16M12 12l5.4 4M7.6 18h8.8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span><b>Networking and Cybersecurity – Technical Certificate</b><small>Networking, A+, Linux, cloud and Security+ courses for an IT career.</small></span><span class="ext" aria-hidden="true">↗</span></a></div><p class="hint">Links open in a new tab.</p></div>
+ <div class="advisor"><p class="ch">💬 Talk to your advisor</p><p>Level 3 was not originally designed for high school students to solve it easily, so whatever your score, you've been working on real college-level cybersecurity. Talk to your advisor to discuss career opportunities in cybersecurity and how these certificates can get you there.</p></div>
  <div class="bar"><button class="btn" data-go="done">I clicked Submit – finish</button></div>
 </div></section>
 
@@ -236,6 +271,10 @@ QUAWUNU</div>
  <h2 id="doneH">You've completed all three levels. Well done!</h2>
  <p>Congratulations! You have previewed the skills taught across USU's Networking and Cybersecurity Technical Certificate and Cybersecurity Certificate. This is where your career in cyber can start.</p>
  <div class="scores" id="allScores"></div>
+ <div class="certbox"><p class="ch">🎓 Take the next step: view and register for one or both certificates:</p><div class="certlist">
+  <a class="cert" href="https://catalog.usu.edu/programs/eqS59saWdLamMQMMBGCB" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="11" width="6" height="5" rx="1" fill="currentColor"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span><b>Cybersecurity – Certificate</b><small>Penetration testing, server and network defense, digital forensics and IT management.</small></span><span class="ext" aria-hidden="true">↗</span></a>
+  <a class="cert" href="https://catalog.usu.edu/programs/GVCEzfYRSRXWOOsnOOtd" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6" fill="currentColor"/><circle cx="5" cy="18" r="2.6" fill="currentColor"/><circle cx="19" cy="18" r="2.6" fill="currentColor"/><path d="M12 7.6v4.4M12 12 6.6 16M12 12l5.4 4M7.6 18h8.8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span><b>Networking and Cybersecurity – Technical Certificate</b><small>Networking, A+, Linux, cloud and Security+ courses for an IT career.</small></span><span class="ext" aria-hidden="true">↗</span></a></div><p class="hint">Links open in a new tab.</p></div>
+ <div class="advisor"><p class="ch">💬 Talk to your advisor</p><p>Level 3 was not originally designed for high school students to solve it easily, so whatever your score, you've been working on real college-level cybersecurity. Talk to your advisor to discuss career opportunities in cybersecurity and how these certificates can get you there.</p></div>
  <p>To learn more about the IT &amp; Cybersecurity program courses at USU Eastern, contact:</p>
  <div class="contacts">
   <div class="ct"><b>Brinley Bradley</b><div class="role">Advisor – Price</div><div><a href="tel:+14356135298">435-613-5298</a></div><div><a href="mailto:brinley.bradley@usu.edu">brinley.bradley@usu.edu</a></div></div>
@@ -448,11 +487,16 @@ function refreshHome(){
  $("go3").disabled = !S.l2Done;
  $("go3").textContent = S.l3Done?"See next steps":(S.l2Done?"Start Level 3":"Finish Level 2 first");
  if(S.l3Quit){ $("t3").textContent=S.gameDone?"Game completed":"Switched to game"; $("go3").textContent=S.gameDone?"See next steps":"Play Operation Red Team"; }
+ $("lvG").classList.toggle("locked",!S.l2Done);
+ const gs=!S.l2Done?["Locked","Unlocks with Level 3",true]:S.gameDone?["Completed","See next steps",false]:S.l3Quit?["In progress","Play Operation Red Team",false]:S.l3Done?["Not needed","You finished Level 3",true]:["Option","Switch to the game",false];
+ $("tG").textContent=gs[0]; $("tG").classList.toggle("ok",!!S.gameDone); $("goG").textContent=gs[1]; $("goG").disabled=gs[2];
  $("resetLink").classList.toggle("hide",!S.details); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-home],[data-go]"); if(!b) return;
  if(b.dataset.go) show(b.dataset.go); else show("home"); });
 $("go1").onclick=()=>show(S.details?"l1":"details");
 $("go2").onclick=()=>{ if(!S.l1Pass||S.l2Done) return; show("l2"); };
+$("goG").onclick=()=>{ if(!S.l2Done) return; if(S.gameDone) return show("done"); if(S.l3Quit){ location.href="game.html"; return; } if(S.l3Done) return;
+ show("l3"); $("reqConfirm").classList.remove("hide"); setTimeout(()=>$("reqConfirm").scrollIntoView({behavior:"smooth",block:"center"}),50); };
 $("go3").onclick=()=>{ if(!S.l2Done) return; if(S.l3Quit){ if(S.gameDone) show("done"); else location.href="game.html"; return; } show(S.l3Done?"done":"l3"); };
 $("resetLink").onclick=e=>{ e.preventDefault(); S={details:null,l1Pass:false,l1Attempts:0,l2Done:false,l3Done:false,draft1:{},draft2:{},draft3:{},scores:{},int3:{away:0,paste:0},l3Quit:false,gameOK:false,gameDone:false}; save(); restore(); show("home"); };
 

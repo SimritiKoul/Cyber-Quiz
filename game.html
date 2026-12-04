@@ -122,6 +122,12 @@ th{color:var(--dim);font-weight:600}
 iframe.rec{width:100%;height:560px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:10px 0}
 .recbox{border:1px solid var(--amber);border-radius:12px;padding:16px 18px;margin:18px 0;background:var(--panel)}
 .recbox .note{margin-bottom:8px}
+.gcerts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 18px}
+a.gcert{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px}
+a.gcert:hover{border-color:var(--acc)}a.gcert b{display:block}a.gcert small{color:var(--dim);font-size:12px}a.gcert .x{margin-left:auto;color:var(--acc);font-weight:700}
+a.gcert .i{flex:none;font-size:24px}
+.gadv{border:1px solid var(--amber);border-left:4px solid var(--amber);border-radius:10px;padding:12px 16px;background:rgba(255,176,32,.06);margin:0 0 22px}
+@media(max-width:900px){.gcerts{grid-template-columns:minmax(0,1fr)}}
 footer{text-align:center;color:var(--dim);font-size:12px;padding:18px}
 @media(max-width:900px){#v-game{grid-template-columns:minmax(0,1fr)}.map-wrap{position:static}.how,.contacts{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -216,6 +222,13 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:18px}
  <table><thead><tr><th>#</th><th>Mission</th><th>Concept you explained</th><th>USU course</th><th>Points</th></tr></thead><tbody id="fTable"></tbody></table>
  <div class="recbox" id="recWrap"><div id="recG"></div>
   <div class="row"><a class="btn" style="text-decoration:none" href="./#done">I clicked Submit – finish</a></div></div>
+ <h2>Take the next step</h2>
+ <p>View and register for one or both certificates (opens in a new tab):</p>
+ <div class="gcerts">
+  <a class="gcert" href="https://catalog.usu.edu/programs/eqS59saWdLamMQMMBGCB" target="_blank" rel="noopener"><span class="i">🛡️</span><span><b>Cybersecurity – Certificate</b><small>Penetration testing, server and network defense, digital forensics, IT management</small></span><span class="x">↗</span></a>
+  <a class="gcert" href="https://catalog.usu.edu/programs/GVCEzfYRSRXWOOsnOOtd" target="_blank" rel="noopener"><span class="i">🌐</span><span><b>Networking and Cybersecurity – Technical Certificate</b><small>Networking, A+, Linux, cloud and Security+</small></span><span class="x">↗</span></a>
+ </div>
+ <div class="gadv"><b>💬 Talk to your advisor.</b> Level 3 was not originally designed for high school students to solve it easily, so whatever your score, you've been working on real college-level cybersecurity. Talk to your advisor to discuss career opportunities in cybersecurity.</div>
  <h2>Want to do this for real?</h2>
  <p>To learn more about the IT &amp; Cybersecurity program courses at USU Eastern, contact:</p>
  <div class="contacts">
