@@ -803,7 +803,8 @@ function recordGame(){
  const url=`https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=${FORM_ID}&${FORM_FIELD}=${encodeURIComponent(text)}&embed=true`;
  $("recG").innerHTML=`<div class="note"><b>One last step:</b> click <b>Submit</b> at the bottom of the form below to record your score with your instructor.</div>
   <iframe class="rec" src="${esc(url)}" title="Record your score" loading="eager"></iframe>
-  <p class="small">Form not showing? <a href="${esc(url.replace("&embed=true",""))}" target="_blank" rel="noopener">Open it in a new tab</a>, click Submit, then come back.</p>`;
+  <p class="small">Form not showing? <a href="${esc(url.replace("&embed=true",""))}" target="_blank" rel="noopener">Open it in a new tab</a>, click Submit, then come back.</p>
+  <p class="small">📧 About 6 hours after you click Submit, we'll email your explanations to <b>${esc(d.email)}</b>, next to an expert explanation for every mission.</p>`;
  Q.gameDone=true; Q.scores=Q.scores||{}; Q.scores.game=[S.score,MAX]; saveQ(); }
 function resume(){ if(S.started&&S.idx<MISSIONS.length){ $("resumeRow").innerHTML=`Agent ${esc(S.name)}, you stopped at mission ${S.idx+1}. <a href="#" id="resume">Resume your operation</a>`;
   $("resume").onclick=e=>{e.preventDefault(); next();}; } else $("resumeRow").textContent=""; }

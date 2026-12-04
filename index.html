@@ -549,7 +549,8 @@ function record(boxId,level,row){
  const url=formUrl(level,row);
  box.innerHTML=`<div class="note"><b>One last step:</b> click <b>Submit</b> at the bottom of the form below to record your answers with your instructor.</div>
   <iframe class="rec" src="${esc(url)}" title="Record your answers" loading="eager"></iframe>
-  <p class="hint">Form not showing? <a href="${esc(url.replace("&embed=true",""))}" target="_blank" rel="noopener">Open it in a new tab</a>, click Submit, then come back.</p>`; }
+  <p class="hint">Form not showing? <a href="${esc(url.replace("&embed=true",""))}" target="_blank" rel="noopener">Open it in a new tab</a>, click Submit, then come back.</p>`+
+  (level==="request"?"":`<p class="hint">📧 About 6 hours after you click Submit, we'll email your answers to <b>${esc(S.details.email)}</b>, with the correct answer for anything you missed or skipped.</p>`); }
 const send=async()=>true;
 const stamp=()=>{ const d=new Date(),p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
 const who=()=>[S.details.name,S.details.email,S.details.school,S.details.grade];
