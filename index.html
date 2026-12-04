@@ -511,7 +511,7 @@ $("fL2").onsubmit=async e=>{ e.preventDefault();
  $("l2Err").textContent=""; $("l2Submit").disabled=true; $("l2Submit").textContent="Submitting…";
  const v=id=>$("a"+id).value.trim();
  const wrong2=L2IDS.filter(id=>!checkKey(KEY2,id,v(id)));
- const row=[stamp(),...who(),v(1),v(2),v(3),v(4),v(5),v(6),v("7a"),v("7b"),v(8),v(9),v(10),`${L2IDS.length-wrong2.length} / ${L2IDS.length}`,wrong2.join(", ")||"None"];
+ const row=[stamp(),...who(),v(1),v(2),v(3),v(4),v(5),v(6),v("7a"),v("7b"),v(8),v(9),v(10),`${L2IDS.length-wrong2.length} of ${L2IDS.length}`,wrong2.join(", ")||"None"];
  S.scores[2]=[L2IDS.length-wrong2.length,L2IDS.length];
  const saved=true;
  $("l2Submit").disabled=false; $("l2Submit").textContent="Submit Level 2";
@@ -538,7 +538,7 @@ $("fL3").onsubmit=e=>{ e.preventDefault();
  if(blank.length&&!warned3){ warned3=true; $("l3Err").textContent=`You left ${blank.length} answer${blank.length>1?"s":""} blank (${blank.join(", ")}). Fill ${blank.length>1?"them":"it"} in, or click Submit Level 3 again to submit anyway.`; $("b"+blank[0]).focus(); return; }
  $("l3Err").textContent="";
  const wrong=L3IDS.filter(id=>!check3(id,v(id)));
- const row=[stamp(),...who(),`${L3IDS.length-wrong.length} / ${L3IDS.length}`,wrong.join(", ")||"None",...L3IDS.map(v),...MON3.details()];
+ const row=[stamp(),...who(),`${L3IDS.length-wrong.length} of ${L3IDS.length}`,wrong.join(", ")||"None",...L3IDS.map(v),...MON3.details()];
  S.scores[3]=[L3IDS.length-wrong.length,L3IDS.length];
  S.l3Done=true; save(); show("l3save"); scoreCard("score3",L3IDS.length-wrong.length,L3IDS.length,wrong.map(id=>"Q"+id),"answers correct"); record("rec3",3,row); };
 $("l3Qs").addEventListener("input",()=>{ warned3=false; });
@@ -546,7 +546,7 @@ $("l3Qs").addEventListener("input",()=>{ warned3=false; });
 $("reqGame").onclick=()=>{ $("reqConfirm").classList.remove("hide"); $("reqConfirm").scrollIntoView({behavior:"smooth",block:"center"}); };
 $("reqNo").onclick=()=>$("reqConfirm").classList.add("hide");
 $("reqYes").onclick=()=>{ const filled=L3IDS.filter(id=>$("b"+id).value.trim()).length;
- const row=[stamp(),...who(),`${filled} / ${L3IDS.length}`,...MON3.details()];
+ const row=[stamp(),...who(),`${filled} of ${L3IDS.length}`,...MON3.details()];
  S.l3Quit=true; S.gameOK=true; save(); show("gamereq"); record("rec4","request",row); };
 
 /* start */

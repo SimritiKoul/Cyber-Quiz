@@ -585,7 +585,7 @@ function recordGame(){
  const solved=MISSIONS.filter(m=>S.res[m.id]&&!S.res[m.id].revealed).length;
  const per=[]; MISSIONS.forEach(m=>{ const r=S.res[m.id]||{}; per.push(r.pts||0, cut(r.ans||"",170)+(r.revealed?" [answer revealed]":"")); });
  const n=S.int.away+S.int.paste;
- const row=[stamp,d.name,d.email,d.school,d.grade,S.score,MAX,rank(),`${solved} / ${MISSIONS.length}`,...per,n,n?`Left the page ${S.int.away}x · Tried to paste ${S.int.paste}x`:"None"];
+ const row=[stamp,d.name,d.email,d.school,d.grade,S.score,MAX,rank(),`${solved} of ${MISSIONS.length}`,...per,n,n?`Left the page ${S.int.away}x · Tried to paste ${S.int.paste}x`:"None"];
  const text="Cyber Quiz game submission (please do not edit): "+JSON.stringify({level:"game",row});
  const url=`https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=${FORM_ID}&${FORM_FIELD}=${encodeURIComponent(text)}&embed=true`;
  $("recG").innerHTML=`<div class="note"><b>One last step:</b> click <b>Submit</b> at the bottom of the form below to record your score with your instructor.</div>
